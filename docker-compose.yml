@@ -1,0 +1,14 @@
+version: "3.8"
+
+services:
+  roadmap:
+    build: .
+    container_name: roadmap-tracker
+    ports:
+      - "4000:4000"
+    volumes:
+      # Mount data directory so progress files persist outside the container
+      - ./data:/app/data
+    environment:
+      - PORT=4000
+    restart: unless-stopped
